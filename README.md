@@ -33,9 +33,9 @@ In Jupyter, use `%run paper_figures.py` from this folder. Everything except `bas
 | `sensitivity_budget.py` | Optimal-length crossovers for all of the above variants | Tables IV, V | seconds |
 | `base_model.py` | Base model (requires QuTiP): validation against the 2015 device, exchange-rate and *ZZ* scaling, convergence check, loading times | §Model, Table II | few min |
 
-### `results/`
+### Saved results (`*.json`)
 
-Saved outputs, so that the figures and tables can be reproduced without rerunning the slow simulations.
+The scripts look for these in a `results/` folder if there is one, otherwise in the main folder. Saved outputs, so that the figures and tables can be reproduced without rerunning the slow simulations.
 
 | File | Contents |
 |---|---|

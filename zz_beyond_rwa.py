@@ -37,7 +37,8 @@ def xi(n,rwa=True,gd=0.0,gd_rwa=True,alpha=-0.2,levels=3,photons=3,nu1=NU_F-0.6,
         w,v=sla.eigsh(H,k=8,sigma=Eb-1e-3,which='LM',tol=1e-14)
         E[(q1,q2)]=w[int(np.argmax(np.abs(v[idx(q1,q2),:])**2))]
     return (E[(1,1)]+E[(0,0)]-E[(1,0)]-E[(0,1)])/4
-RESULTS = Path(__file__).resolve().parent / "results"
+HERE = Path(__file__).resolve().parent
+RESULTS = HERE / "results" if (HERE / "results").is_dir() else HERE   # saved results: results/ or this folder
 
 if __name__ == "__main__":
     res = {}

@@ -9,7 +9,8 @@ import json, glob
 from pathlib import Path
 import numpy as np
 
-RESULTS = Path(__file__).resolve().parent / "results"
+HERE = Path(__file__).resolve().parent
+RESULTS = HERE / "results" if (HERE / "results").is_dir() else HERE   # saved results: results/ or this folder
 XI = {1: 3.175e-3, 2: 7.2005e-05, 3: 8.68921e-07, 4: 2.66192e-08, 5: 2.905e-09, 6: 1.704e-10}  # |xi| GHz, Table II
 EPS = 1e-4                      # error of one single-qubit pi pulse (an echo uses two)
 KEYS = {"lossless": "F", "Q=1e6": "F_Q1e+06", "Q=3e5": "F_Q3e+05", "Q=1e5": "F_Q1e+05"}

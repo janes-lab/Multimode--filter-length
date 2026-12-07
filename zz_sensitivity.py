@@ -8,7 +8,8 @@ from pathlib import Path
 import numpy as np
 import mmgate as m
 
-RESULTS = Path(__file__).resolve().parent / "results"
+HERE = Path(__file__).resolve().parent
+RESULTS = HERE / "results" if (HERE / "results").is_dir() else HERE   # saved results: results/ or this folder
 
 if __name__ == "__main__":
     out = {}

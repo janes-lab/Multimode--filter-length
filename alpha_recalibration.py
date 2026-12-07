@@ -8,7 +8,8 @@ from pathlib import Path
 import numpy as np
 import mmgate as m
 
-RESULTS = Path(__file__).resolve().parent / "results"
+HERE = Path(__file__).resolve().parent
+RESULTS = HERE / "results" if (HERE / "results").is_dir() else HERE   # saved results: results/ or this folder
 GRIDS = {2: [16, 22.3, 30, 40], 3: [40, 51, 65, 80, 100], 4: [80, 100, 130]}
 
 if __name__ == "__main__":

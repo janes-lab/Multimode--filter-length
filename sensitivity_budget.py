@@ -8,7 +8,8 @@ from pathlib import Path
 import numpy as np
 import error_budget as B
 
-RESULTS = Path(__file__).resolve().parent / "results"
+HERE = Path(__file__).resolve().parent
+RESULTS = HERE / "results" if (HERE / "results").is_dir() else HERE   # saved results: results/ or this folder
 
 def show(lab, gates, xi):
     for eta in (1.0, 0.01):
